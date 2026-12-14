@@ -10,3 +10,5 @@ permissions:
 jobs:
   modernize:
     uses: Aakvatech-Limited/frappe-maintenance/.github/workflows/modernize-frappe-reusable.yml@main
+    with:
+      maintenance-ref: main
