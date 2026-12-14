@@ -6,6 +6,7 @@ app_publisher = "Aakvatech Limited"
 app_description = "VFD Providers"
 app_email = "info@aakvatech.com"
 app_license = "GPL"
+required_apps = ["erpnext"]
 
 # Includes in <head>
 # ------------------
@@ -69,7 +70,11 @@ doctype_js = {
 # ------------
 
 # before_install = "vfd_providers.install.before_install"
-after_install = ["vfd_providers.patches.register_default_providers.execute", "vfd_providers.patches.upgrade_pergamon.execute"]
+after_install = [
+    "vfd_providers.patches.custom_fields.ensure_vfd_custom_fields.execute",
+    "vfd_providers.patches.register_default_providers.execute",
+    "vfd_providers.patches.upgrade_pergamon.execute",
+]
 
 # Uninstallation
 # ------------
