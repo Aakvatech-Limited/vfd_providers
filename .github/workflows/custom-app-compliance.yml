@@ -9,3 +9,5 @@ permissions:
 jobs:
   compliance:
     uses: Aakvatech-Limited/frappe-maintenance/.github/workflows/custom-app-compliance-reusable.yml@main
+    with:
+      maintenance-ref: main
