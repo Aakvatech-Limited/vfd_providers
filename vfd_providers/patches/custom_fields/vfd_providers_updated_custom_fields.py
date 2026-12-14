@@ -2,7 +2,9 @@ import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 
-def execute():
+def execute(*, update=True):
+    invoice_meta = frappe.get_meta("Sales Invoice")
+    vfd_details_after = "authotp" if invoice_meta.has_field("authotp") else "remarks"
     fields = {
         "Customer": [
             {
@@ -48,7 +50,7 @@ def execute():
                 "fieldname": "vfd_details",
                 "label": "VFD Details",
                 "fieldtype": "Section Break",
-                "insert_after": "authotp",
+                "insert_after": vfd_details_after,
                 "collapsible": 1,
                 "no_copy": 1,
                 "depends_on": 'eval: !in_list(frappe.user_roles, "Healthcare Receptionist")',
@@ -222,4 +224,4 @@ def execute():
         ],
     }
 
-    create_custom_fields(fields, update=True)
+    create_custom_fields(fields, update=update)
